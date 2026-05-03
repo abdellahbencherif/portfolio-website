@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Abdellah Bencherif | Law Student · Volunteer · Community Support</title>
+  <meta name="description" content="Personal portfolio website for Abdellah Bencherif, a Moroccan law student interested in volunteering, youth work, community service, first aid, and international opportunities." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --ink:#0f172a;
+      --muted:#475569;
+      --card:#ffffff;
+      --soft:#f1f5f9;
+      --line:rgba(15,23,42,.12);
+      --accent:#2563eb;
+      --accent2:#22c55e;
+      --shadow:0 14px 30px rgba(0,0,0,.10);
+      --shadow2:0 20px 45px rgba(0,0,0,.14);
+      --r:18px;
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:#fafafa;
+      padding-top:62px;
+    }
+    a{color:var(--accent);text-decoration:none;font-weight:800}
+    .wrap{max-width:1120px;margin:auto;padding:0 20px}
+
+    .topbar{
+      position:fixed;top:0;left:0;right:0;z-index:999;
+      height:62px;display:flex;align-items:center;
+      background:rgba(250,250,250,.78);
+      border-bottom:1px solid rgba(15,23,42,.08);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;flex-direction:column;line-height:1.05;font-weight:900;color:#0f172a;font-size:14px}
+    .brand span{font-weight:800;color:var(--muted);font-size:12px;margin-top:3px}
+    .top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .top-link{font-size:13px;font-weight:900;color:#0f172a;padding:10px 12px;border-radius:12px;border:1px solid rgba(15,23,42,.10);background:rgba(255,255,255,.75)}
+    .top-cta{font-size:13px;font-weight:900;color:#fff;padding:10px 12px;border-radius:12px;background:var(--accent);border:1px solid rgba(37,99,235,.35);white-space:nowrap}
+
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:900;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 18px rgba(37,99,235,.25);transition:transform .22s var(--ease), box-shadow .22s var(--ease)}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 16px 26px rgba(37,99,235,.28)}
+    .btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:none}
+    .btn.dark{background:#0f172a;color:#fff;border:1px solid rgba(15,23,42,.15);box-shadow:0 10px 18px rgba(2,6,23,.12)}
+    .btn.small{padding:9px 14px;font-size:13.5px}
+
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#e5e7eb;margin:6px 6px 0 0;font-size:13px;font-weight:900;color:#111827}
+    .tag.green{background:rgba(34,197,94,.14);color:#14532d}
+    .tag.blue{background:rgba(37,99,235,.14);color:#1e3a8a}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+    .card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .25s var(--ease), box-shadow .25s var(--ease)}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+    .muted{color:var(--muted)}
+    h1{margin:0;font-size:46px;letter-spacing:-.8px;line-height:1.05}
+    h2{margin:0 0 14px 0;font-size:32px;letter-spacing:-.4px}
+    h3{margin:0 0 10px 0;font-size:18px}
+    p{margin:0;line-height:1.75;font-size:16.5px}
+    section{padding:68px 0}
+    .divider{height:1px;background:var(--line);margin:18px 0}
+    .small{font-size:13.5px;color:#cbd5f5}
+
+    header{padding:72px 0 44px 0;background:radial-gradient(1200px 600px at 15% 15%, rgba(37,99,235,.25), transparent 60%),radial-gradient(900px 500px at 85% 25%, rgba(34,197,94,.18), transparent 55%),linear-gradient(135deg,#020617,#0b1220);color:#fff;position:relative;overflow:hidden}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;position:relative}
+    .hero p{color:#cbd5f5}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .hero-badges{margin-top:14px}
+
+    .profile{display:flex;justify-content:flex-end}
+    .profile-card{width:min(360px,100%);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 18px 46px rgba(0,0,0,.25)}
+    .avatar{width:100%;aspect-ratio:4/5;border-radius:18px;border:1px solid rgba(255,255,255,.18);overflow:hidden;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#e2e8f0;font-weight:900}
+    .profile-meta{margin-top:14px;display:grid;gap:8px}
+    .meta-row{display:flex;justify-content:space-between;gap:14px;color:#e2e8f0;font-size:13.5px}
+    .meta-row b{color:#fff;text-align:right}
+
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 18px rgba(0,0,0,.06)}
+    .kpi .num{font-size:22px;font-weight:900;color:#000}
+    .kpi .lab{font-size:13px;color:var(--muted);font-weight:900;margin-top:4px}
+
+    .soft{background:var(--soft)}
+    .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .bullet{display:grid;gap:10px;margin-top:14px}
+    .bullet div{display:flex;gap:10px;align-items:flex-start}
+    .dot{width:9px;height:9px;border-radius:99px;background:var(--accent);margin-top:7px;flex:0 0 9px}
+    .dot.g{background:var(--accent2)}
+    ul{margin:10px 0 0 18px;color:var(--muted);line-height:1.75}
+    .pillline{display:flex;flex-wrap:wrap;margin-top:10px}
+
+    .timeline{margin-top:14px;display:grid;gap:14px}
+    .titem{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:0 10px 18px rgba(0,0,0,.05)}
+    .tmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .tmeta b{font-size:15px}
+    .tmeta span{color:var(--muted);font-weight:900;font-size:12.5px}
+    .titem p{margin-top:8px;color:var(--muted);font-size:15.5px}
+
+    footer{padding:34px 0;background:#020617;color:#cbd5f5}
+    .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+
+    @media (max-width:980px){
+      body{padding-top:66px}
+      .hero{grid-template-columns:1fr;gap:18px}
+      .profile{justify-content:flex-start}
+      .kpis{grid-template-columns:1fr}
+      .cards3{grid-template-columns:1fr}
+      .top-actions{display:none}
+      h1{font-size:38px}
+      .grid > .card{grid-column:span 12!important}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-inner">
+        <div class="brand">
+          Abdellah Bencherif
+          <span>Law Student · Volunteer · Community Support</span>
+        </div>
+        <div class="top-actions">
+          <a class="top-link" href="#profile">Profile</a>
+          <a class="top-link" href="#education">Education</a>
+          <a class="top-link" href="#experience">Experience</a>
+          <a class="top-link" href="#skills">Skills</a>
+          <a class="top-link" href="#contact">Contact</a>
+          <a class="top-cta" href="#contact">Hire / Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Abdellah Bencherif</h1>
+          <p style="font-size:18px;margin-top:12px">
+            <b>Moroccan law student with a strong passion for volunteering, learning, and helping others.</b><br/>
+            Focused on community service, youth support, legal learning, teamwork, and international opportunities.
+          </p>
+
+          <div class="hero-badges">
+            <span class="tag">Tiznit, Morocco</span>
+            <span class="tag green">Law Student</span>
+            <span class="tag blue">Private Law</span>
+            <span class="tag">First Aid</span>
+            <span class="tag">Volunteer Work</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Contact Me</a>
+            <a class="btn secondary" href="#experience">View Experience</a>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><div class="num">3rd</div><div class="lab">Year Law Student</div></div>
+            <div class="kpi"><div class="num">14.33/20</div><div class="lab">Baccalaureate Score</div></div>
+            <div class="kpi"><div class="num">2023</div><div class="lab">Volunteering Experience</div></div>
+          </div>
+        </div>
+
+        <div class="profile">
+          <div class="profile-card">
+            <div class="avatar">
+              Add your personal photo here<br/>
+              images/profile.jpg
+            </div>
+            <div class="profile-meta">
+              <div class="meta-row"><span>Focus</span><b>Legal Studies · Volunteering · Community Work</b></div>
+              <div class="meta-row"><span>Strengths</span><b>Teamwork · Adaptability · Resilience</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="profile">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card" style="grid-column:span 7">
+          <h2>Profile Summary</h2>
+          <div class="divider"></div>
+          <p>
+            I am a young Moroccan driven by a deep passion for learning, supporting others, and exploring new horizons.
+            I have developed skills in teamwork, adaptability, and resilience when facing challenges. Even though I am still
+            at the beginning of my professional journey, I bring strong dedication, curiosity, and the willingness to grow and contribute.
+          </p>
+          <p style="margin-top:14px">
+            For me, every new experience is an opportunity to create impact — both for my own development and for the benefit of others.
+            I am not applying only as a volunteer; I am determined to make a difference.
+          </p>
+        </div>
+
+        <div class="card" style="grid-column:span 5" id="skills">
+          <h3>Core Skills</h3>
+          <div class="pillline">
+            <span class="tag">Teamwork</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Adaptability</span>
+            <span class="tag">Resilience</span>
+            <span class="tag">Leadership</span>
+            <span class="tag">Community Support</span>
+            <span class="tag">Youth Activities</span>
+            <span class="tag">First Aid Awareness</span>
+            <span class="tag">Responsibility</span>
+          </div>
+          <div class="divider"></div>
+          <h3>Languages</h3>
+          <ul>
+            <li>Arabic — Native</li>
+            <li>Amazigh — Native</li>
+            <li>English — Good / Developing</li>
+            <li>French — Basic / Intermediate</li>
+            <li>German — Beginner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="soft">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card" style="grid-column:span 7">
+          <h2>Education</h2>
+          <div class="timeline">
+            <div class="titem">
+              <div class="tmeta"><b>Bachelor Studies — Private Law</b><span>Current · 3rd Year</span></div>
+              <p>Studying in the Faculty of Law, Private Law track, with a focus on legal and judicial professions.</p>
+            </div>
+            <div class="titem">
+              <div class="tmeta"><b>Baccalaureate in Literature and Foreign Languages</b><span>Morocco</span></div>
+              <p>Final score: <b>14.33/20</b>. This background helped me build communication, language, and analytical skills.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column:span 5">
+          <h2>Career Objective</h2>
+          <p>
+            I am looking for opportunities where I can contribute to youth work, volunteering projects, community development,
+            education, and social support. I am motivated to learn, take responsibility, and work with people from different cultures.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience & Volunteering</h2>
+      <p style="max-width:900px">Practical experience in volunteering, community activities, coordination, and first aid learning.</p>
+
+      <div class="timeline">
+        <div class="titem">
+          <div class="tmeta"><b>Corporate Volunteering Programme Coordinator</b><span>01/06/2023 – 02/07/2023 · Tiznit, Morocco</span></div>
+          <p><b>Association for Education and Culture</b></p>
+          <p>
+            Supported the planning and coordination of a corporate volunteering programme focused on education, culture,
+            and community engagement. Helped organize activities, communicate with participants, support teamwork, and ensure smooth implementation of the programme.
+          </p>
+          <ul>
+            <li>Assisted in coordinating volunteers and programme activities.</li>
+            <li>Supported communication between participants and organizers.</li>
+            <li>Helped prepare and follow up on community-based activities.</li>
+            <li>Developed teamwork, responsibility, and organizational skills.</li>
+          </ul>
+        </div>
+
+        <div class="titem">
+          <div class="tmeta"><b>First Aid Training</b><span>Red Cross</span></div>
+          <p>
+            Completed first aid training focused on basic emergency response, safety awareness, and assisting people in urgent situations.
+            This training strengthened my sense of responsibility, calmness under pressure, and ability to support others when needed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>What I Can Contribute</h2>
+      <div class="cards3">
+        <div class="card">
+          <h3>Youth & Community Work</h3>
+          <p class="muted">I can support educational, cultural, and youth-focused activities with dedication and respect.</p>
+        </div>
+        <div class="card">
+          <h3>Project Support</h3>
+          <p class="muted">I can help with organization, documentation, communication, and follow-up tasks.</p>
+        </div>
+        <div class="card">
+          <h3>International Mindset</h3>
+          <p class="muted">I am open to working with people from different backgrounds and learning from new environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="grid">
+        <div class="card" style="grid-column:span 7">
+          <h2>Why Choose Me?</h2>
+          <p>
+            I bring motivation, honesty, discipline, and a real desire to grow. I am ready to learn, help, and take part in meaningful projects.
+            My legal studies, volunteering experience, and first aid training give me a strong base for responsible community work.
+          </p>
+        </div>
+
+        <div class="card" style="grid-column:span 5">
+          <h2>Contact</h2>
+          <div class="divider"></div>
+          <p><b>Email:</b> <a href="mailto:your.abdlaaben@gmail.com">your.abdlaaben@gmail.com</a></p>
+          <p><b>Phone / WhatsApp:</b> +212 762480070</p>
+          <p><b>Location:</b> Tiznit, Morocco</p>
+          <p class="muted" style="margin-top:10px">Replace the email and phone number with your real contact details.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="small">© 2026 Abdellah Bencherif · Personal Portfolio</div>
+        <div class="small">Law Student · Volunteer · Community Support</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
